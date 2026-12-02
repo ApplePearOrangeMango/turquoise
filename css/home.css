@@ -1,0 +1,214 @@
+
+:root {
+    --bg-black: #050505;
+    --bg-card: #101012;
+    
+    --line-white: #ffffff;
+    --line-faint: rgba(255, 255, 255, 0.12);
+    --neon-blue: #0984e3;
+    --neon-purple: #6c5ce7;
+    --accent-green: #38f013;
+    
+    --transition-normal: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-black);
+    color: var(--line-white);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Header */
+.site-header {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background-color: rgba(5, 5, 5, 0.98);
+    border-bottom: 2px solid var(--line-white);
+}
+
+.header-content {
+    max-width: 1300px; margin: 0 auto; padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+}
+
+.logo {
+    font-size: 1.6rem; font-weight: 700; letter-spacing: 3px;
+    border: 4px solid var(--line-white); padding: 0.5rem 1rem;
+    background-color: transparent; color: var(--line-white);
+}
+
+.main-nav { display: flex; gap: 2rem; }
+
+.main-nav a {
+    color: var(--line-faint); text-decoration: none; font-weight: 600;
+    padding: 0.6rem 1.5rem; min-height: 48px;
+    border: 2px solid transparent; transition: all var(--transition-normal);
+}
+
+.main-nav a:hover, .main-nav a.active {
+    color: var(--line-white);
+    border-color: var(--line-white);
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+}
+
+/* Banner */
+.hero-image {
+    position: relative;
+    width: 100%;
+    height: 50%;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('../resources/vgnwpGb.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Banner Overlay */
+.hero-banner {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 7rem;
+    position: relative;
+}
+
+.hero-banner { text-align: center; z-index: 2; padding: 3rem; }
+
+.animated-title {
+    font-size: clamp(2.8rem, 10vw, 6rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    opacity: 0; transform: translateY(-60px);
+    animation: titleReveal 1s ease-out forwards 0.3s;
+}
+
+@keyframes titleReveal { to { opacity: 1; transform: translateY(0); } }
+
+.tagline {
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    color: rgba(255, 255, 255, 0.7);
+    opacity: 0; margin-top: 1rem;
+    animation: fadeInUp 1s ease-out forwards 0.8s;
+}
+
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+/* Featured Section */
+.featured-section { max-width: 1300px; margin: 6rem auto; padding: 0 2rem; }
+
+.section-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    margin-bottom: 4rem;
+    border-bottom: 4px solid var(--line-white);
+    display: inline-block; padding-bottom: 1rem;
+}
+
+.missions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.mission-card {
+    background-color: var(--bg-card);
+    border: 4px solid var(--line-white);
+    padding: 2.8rem 2rem;
+    transition: all var(--transition-normal);
+    cursor: default;
+    position: relative;
+}
+
+.mission-card:hover {
+    transform: translateY(-12px) rotate(1deg);
+    box-shadow: 
+        0 35px 90px rgba(255, 255, 255, 0.4),
+        inset 0 -8px 60px rgba(255, 255, 255, 0.15);
+}
+
+.mission-card h4 {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    color: var(--accent-green);
+}
+
+/* Pulse Animation */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 35px rgba(255, 215, 0, 0.3), inset 0 0 70px rgba(255, 215, 0, 0.1); }
+    50% { box-shadow: 0 0 90px rgba(71, 219, 187, 0.8), inset 0 0 140px rgba(255, 215, 0, 0.2); }
+}
+
+.pulse-animation { animation: pulseGlow 3s ease-in-out infinite; }
+
+/* Slide Animations */
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: translateX(0); } }
+
+.slide-in-left { animation: slideInLeft 0.9s ease-out forwards; }
+.slide-in-right { animation: slideInRight 0.9s ease-out 0.3s forwards; }
+
+/* Facts Section */
+.facts-section { max-width: 1300px; margin: 6rem auto; padding: 0 2rem; }
+
+.facts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.fact-item {
+    background-color: var(--bg-card);
+    border: 4px solid var(--line-white);
+    padding: 2rem;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.fact-item:hover {
+    transform: scale(1.06) rotate(-3deg);
+    background-color: rgba(9, 132, 227, 0.25);
+    box-shadow: 0 20px 80px rgba(255, 255, 255, 0.35);
+}
+
+/* Individual Fact Animations */
+@keyframes rotateScale {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(-4deg); }
+}
+
+.rotate-scale { animation: rotateScale 4s ease-in-out infinite; }
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.bounce { animation: bounce 2.2s ease-in-out infinite; }
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(6deg); }
+}
+
+.wiggle { animation: wiggle 3s ease-in-out infinite; }
+
+/* Fade In Up Animation */
+.fade-in-up { animation: fadeInUp 0.9s ease-out forwards; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; gap: 1rem; }
+    
+    .main-nav { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+    
+    .hero-banner { padding-top: 6rem; min-height: auto; }
+    
+    .section-title, .facts-section h3 { font-size: 1.8rem !important; }
+}
